@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MyQalb Waitlist</title>
+<meta name="description" content="MyQalb helps you keep your prayers, grow your heart and come back to Allah, one day at a time. Join the waitlist to hear the day it launches." />
+<meta name="theme-color" content="#FBF1E7" />
+<link rel="icon" href="favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* The app's Coffee theme, exactly. */
+  :root {
+    --bg: #FBF1E7;
+    --bg-deep: #F3E3D3;
+    --card: #FFF9F0;
+    --border: #DCC3AE;
+    --ink: #3A1418;
+    --ink-2: #7A4B52;
+    --ink-3: #9A7A70;
+    --accent: #A80B29;
+    --accent-deep: #6E081D;
+    --on-accent: #FFF3F0;
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(120% 70% at 50% 0%, #FFF8EE 0%, rgba(255, 248, 238, 0) 60%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+    color: var(--ink);
+    font-family: var(--body);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  main { width: 100%; max-width: 560px; padding: 72px 20px 40px; }
+
+  /* ── The logo, assembled the way the app opens: the heart beats, "My"
+        arrives with it, it beats again, "Qalb" arrives. ── */
+  .logo {
+    position: relative;
+    width: min(300px, 74vw);
+    aspect-ratio: 674 / 443;
+    margin: 0 auto 44px;
+  }
+  .logo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .logo .heart {
+    transform-origin: 21% 50%;
+    animation: heart-in 700ms cubic-bezier(.2, .8, .2, 1) both, beat 530ms ease-in-out 950ms both, beat 530ms ease-in-out 1750ms both;
+  }
+  .logo .my   { animation: word-in 260ms ease-out 950ms both; }
+  .logo .qalb { animation: word-in 260ms ease-out 1750ms both; }
+  @keyframes heart-in {
+    0%   { opacity: 0; transform: translateY(14px) scale(.35); }
+    60%  { opacity: 1; }
+    70%  { transform: translateY(2px) scale(1.06); }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes beat {
+    0%   { transform: scale(1); }
+    21%  { transform: scale(1.13); }
+    43%  { transform: scale(.98); }
+    62%  { transform: scale(1.07); }
+    100% { transform: scale(1); }
+  }
+  @keyframes word-in {
+    from { opacity: 0; transform: translateX(-8px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .reveal { animation: rise 600ms ease-out 2.2s both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(34px, 8.4vw, 48px);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    text-align: center;
+    text-wrap: balance;
+    margin: 0 0 16px;
+  }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lede {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    text-align: center;
+    text-wrap: pretty;
+    max-width: 30em;
+    margin: 0 auto 34px;
+  }
+
+  /* ── The form ── */
+  form {
+    display: flex;
+    gap: 8px;
+    padding: 6px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    box-shadow: 0 10px 30px -18px rgba(58, 20, 24, .35);
+  }
+  form:focus-within { border-color: var(--accent); }
+  label.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  input[type="email"] {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    font: 500 16px var(--body);
+    color: var(--ink);
+    padding: 12px 8px 12px 18px;
+    outline: none;
+  }
+  input::placeholder { color: var(--ink-3); }
+  button {
+    flex: none;
+    border: 0;
+    border-radius: 999px;
+    padding: 12px 22px;
+    font: 700 15px var(--body);
+    color: var(--on-accent);
+    background: linear-gradient(135deg, #C8243C 0%, var(--accent) 55%, var(--accent-deep) 100%);
+    cursor: pointer;
+    transition: transform .15s ease, filter .15s ease;
+  }
+  button:hover { filter: brightness(1.06); }
+  button:active { transform: scale(.97); }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  button[disabled] { opacity: .6; cursor: default; }
+  /* A tidy trap for bots: real people never see or fill it. */
+  .trap { position: absolute; left: -9999px; }
+
+  .note { font-size: 13px; color: var(--ink-3); text-align: center; margin: 14px 0 0; min-height: 1.4em; }
+  .note.error { color: var(--accent); font-weight: 600; }
+
+  .done {
+    display: none;
+    text-align: center;
+    padding: 22px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+  }
+  .done p { margin: 0; }
+  .done .big { font-family: var(--display); font-weight: 800; font-size: 24px; margin-bottom: 6px; }
+  .done .small { color: var(--ink-2); font-size: 15px; line-height: 1.55; }
+  .joined form, .joined #note { display: none; }
+  .joined .done { display: block; }
+
+  /* ── What's inside ── */
+  .inside {
+    list-style: none;
+    padding: 0;
+    margin: 56px 0 0;
+    border-top: 1px solid var(--border);
+  }
+  .inside li {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 16px;
+    padding: 18px 2px;
+    border-bottom: 1px solid var(--border);
+  }
+  .inside dt, .inside .k {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--accent);
+  }
+  .inside .v { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+
+  footer { padding: 8px 20px 40px; text-align: center; font-size: 13px; color: var(--ink-3); }
+  footer a { color: var(--ink-2); }
+
+  @media (max-width: 420px) {
+    form { flex-direction: column; border-radius: 22px; }
+    input[type="email"] { padding: 12px 14px; }
+    button { width: 100%; }
+    .inside li { grid-template-columns: 1fr; gap: 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo" role="img" aria-label="MyQalb">
+    <img class="heart" src="logo-heart.png" alt="" />
+    <img class="my" src="logo-my.png" alt="" />
+    <img class="qalb" src="logo-qalb.png" alt="" />
+  </div>
+
+  <div class="reveal">
+    <h1>A heart that keeps <em>coming back.</em></h1>
+    <p class="lede">
+      MyQalb helps you keep your five prayers, grow your Qalb through small daily deeds,
+      and turn back to Allah whenever you slip. Join the waitlist and we'll email you the day it's on the App Store.
+    </p>
+
+    <div id="signup">
+      <form id="form" novalidate>
+        <label class="sr" for="email">Email address</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required />
+        <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button id="submit" type="submit">Join the waitlist</button>
+      </form>
+      <p id="note" class="note" role="status" aria-live="polite">One email when we launch. Nothing else.</p>
+      <div class="done" role="status" aria-live="polite">
+        <p class="big">You're on the list.</p>
+        <p class="small">We'll email you the day MyQalb is on the App Store, in shā' Allāh.</p>
+      </div>
+    </div>
+
+    <ul class="inside" aria-label="What's in MyQalb">
+      <li><span class="k">Prayer</span><span class="v">Log each of the five prayers, keep a daily streak, and get a gentle alarm before Fajr.</span></li>
+      <li><span class="k">Your Qalb</span><span class="v">A heart that grows through 26 stages as you pray, read Quran, make du'a and do good.</span></li>
+      <li><span class="k">Hikmah</span><span class="v">A companion to talk things through with, who answers from verified Quran and Sunnah.</span></li>
+      <li><span class="k">Tawbah</span><span class="v">A private, judgement-free space to turn back, whenever you need it.</span></li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · © MyQalb
+</footer>
+
+<script>
+  // Emails go into the `waitlist` table in MyQalb's Supabase project. The key
+  // below is Supabase's public "anon" key: the table only allows inserting a
+  // new email, so nothing on the list can be read back with it.
+  // (See supabase/waitlist.sql.)
+  const SUPABASE_URL = 'https://ijhxptgkrdqhlfswgaai.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_RxVgjYRb4IilCMPxCKx0uw_hntthXOE';
+
+  const root = document.getElementById('signup');
+  const form = document.getElementById('form');
+  const email = document.getElementById('email');
+  const button = document.getElementById('submit');
+  const note = document.getElementById('note');
+  const DEFAULT_NOTE = note.textContent;
+
+  function say(text, isError) {
+    note.textContent = text;
+    note.classList.toggle('error', !!isError);
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (form.website.value) return; // a bot filled the hidden field
+    const value = email.value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
+      say('Enter an email address like you@example.com.', true);
+      email.focus();
+      return;
+    }
+    button.disabled = true;
+    button.textContent = 'Joining…';
+    say(DEFAULT_NOTE, false);
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/waitlist`, {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          'Content-Type': 'application/json',
+          Prefer: 'return=minimal',
+        },
+        body: JSON.stringify({ email: value, source: 'waitlist-page' }),
+      });
+      // 409: already on the list, which is the same good news.
+      if (res.ok || res.status === 409) {
+        root.classList.add('joined');
+        return;
+      }
+      throw new Error(String(res.status));
+    } catch {
+      say("That didn't go through. Check your connection and try again.", true);
+      button.disabled = false;
+      button.textContent = 'Join the waitlist';
+    }
+  });
+</script>
+</body>
+</html>
